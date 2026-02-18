@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
-from keras.models import Sequential
-from keras.layers import Dense, Input
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Input
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
@@ -18,9 +18,10 @@ y = np.array(y)
 
 # Train test split
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42)
+    X, y, test_size=0.2, random_state=42
+)
 
-# Feature Scaling (IMPORTANT)
+# Feature Scaling
 scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
@@ -33,11 +34,16 @@ model = Sequential([
     Dense(1, activation='sigmoid')
 ])
 
-# Compile
-model.compile(optimizer='adam',
-              loss='binary_crossentropy',
-              metrics=['accuracy'])
+# Compile Model
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
 
-# Train
+# Train Model
 model.fit(X_train, y_train, epochs=50, batch_size=16)
 
+# Evaluate Model
+loss, accuracy = model.evaluate(X_test, y_test)
+print("Test Accuracy:", accuracy)
